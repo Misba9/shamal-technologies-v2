@@ -62,20 +62,20 @@ export default function Services() {
     const ctx = gsap.context(() => {
       const cards = sectionRef.current?.querySelectorAll('.service-card')
       
-      cards?.forEach((card) => {
+      cards?.forEach((card, index) => {
         gsap.fromTo(
           card,
           {
             opacity: 0,
-            y: 100,
-            scale: 0.9,
+            y: 80,
+            scale: 0.8,
           },
           {
             opacity: 1,
             y: 0,
             scale: 1,
-            duration: 0.8,
-            ease: 'power3.out',
+            duration: 1.0,
+            ease: 'back.out(1.7)',
             scrollTrigger: {
               trigger: card,
               start: 'top 85%',

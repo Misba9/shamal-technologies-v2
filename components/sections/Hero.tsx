@@ -72,13 +72,21 @@ export default function Hero() {
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: 'easeOut' }}
+          transition={{ 
+            duration: 1.2, 
+            ease: [0.25, 0.1, 0.1, 1],
+            delay: 0.2
+          }}
         >
           <motion.h1
             className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            transition={{ 
+              duration: 1.2, 
+              ease: [0.25, 0.1, 0.1, 1],
+              delay: 0.4 
+            }}
           >
             360° Project Insights with Real-Time
             <br />
@@ -88,7 +96,11 @@ export default function Hero() {
             className="text-lg sm:text-xl md:text-2xl text-gray-200 max-w-3xl mx-auto mb-8 leading-relaxed"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
+            transition={{ 
+              duration: 1.2, 
+              ease: [0.25, 0.1, 0.1, 1],
+              delay: 0.7 
+            }}
           >
             Make informed decisions faster with the latest project data and insights. So your projects stay on schedule and within budget.
           </motion.p>
@@ -96,7 +108,11 @@ export default function Hero() {
             className="flex flex-col sm:flex-row gap-4 justify-center items-center"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
+            transition={{ 
+              duration: 1.2, 
+              ease: [0.25, 0.1, 0.1, 1],
+              delay: 1.0 
+            }}
           >
             <button className="px-8 py-4 bg-primary-600 text-white rounded-full font-semibold hover:bg-primary-700 transition-colors duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
               Get Started
@@ -108,15 +124,26 @@ export default function Hero() {
       {/* Scroll Indicator */}
       <motion.div
         className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1, repeat: Infinity, repeatType: 'reverse', duration: 2 }}
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ 
+          delay: 1.5, 
+          duration: 1.0,
+          ease: [0.25, 0.1, 0.1, 1] 
+        }}
       >
         <div className="w-6 h-10 border-2 border-white rounded-full flex justify-center">
           <motion.div
             className="w-1 h-3 bg-white rounded-full mt-2"
-            animate={{ y: [0, 12, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
+            animate={{ 
+              y: [0, 12, 0],
+              opacity: [1, 0.8, 1]
+            }}
+            transition={{ 
+              duration: 2.0, 
+              repeat: Infinity,
+              ease: "easeInOut"
+            }}
           />
         </div>
       </motion.div>

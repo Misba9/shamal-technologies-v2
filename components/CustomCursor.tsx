@@ -72,12 +72,12 @@ export default function CustomCursor() {
         animate={{
           x: mousePosition.x - 8,
           y: mousePosition.y - 8,
-          scale: isClicking ? 0.8 : isHovering ? 1.5 : 1,
+          scale: isClicking ? 0.7 : isHovering ? 1.8 : 1,
         }}
         transition={{
           type: 'spring',
-          stiffness: 500,
-          damping: 28,
+          stiffness: 800,
+          damping: 30,
         }}
       />
       {/* Cursor follower */}
@@ -86,12 +86,12 @@ export default function CustomCursor() {
         animate={{
           x: mousePosition.x - 16,
           y: mousePosition.y - 16,
-          scale: isClicking ? 1.2 : isHovering ? 2 : 1,
+          scale: isClicking ? 1.0 : isHovering ? 2.5 : 1,
         }}
         transition={{
           type: 'spring',
-          stiffness: 150,
-          damping: 15,
+          stiffness: 600,
+          damping: 25,
         }}
       />
     </>

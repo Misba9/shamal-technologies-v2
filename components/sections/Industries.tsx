@@ -90,15 +90,15 @@ export default function Industries() {
           card,
           {
             opacity: 0,
-            scale: 0.9,
+            scale: 0.8,
             y: 100,
           },
           {
             opacity: 1,
             scale: 1,
             y: 0,
-            duration: 0.8,
-            ease: 'power3.out',
+            duration: 1.2,
+            ease: 'expo.out',
             scrollTrigger: {
               trigger: card,
               start: 'top 85%',

@@ -49,8 +49,8 @@ export default function HowItWorks() {
           { scaleY: 0, transformOrigin: 'top' },
           {
             scaleY: 1,
-            duration: 1.5,
-            ease: 'power3.out',
+            duration: 1.8,
+            ease: 'expo.out',
             scrollTrigger: {
               trigger: sectionRef.current,
               start: 'top 70%',
@@ -67,16 +67,16 @@ export default function HowItWorks() {
           step,
           {
             opacity: 0,
-            x: index % 2 === 0 ? -50 : 50,
-            scale: 0.8,
+            x: index % 2 === 0 ? -80 : 80,
+            scale: 0.7,
           },
           {
             opacity: 1,
             x: 0,
             scale: 1,
-            duration: 0.8,
-            delay: index * 0.2,
-            ease: 'power3.out',
+            duration: 1.2,
+            delay: index * 0.3,
+            ease: 'back.out(1.4)',
             scrollTrigger: {
               trigger: step,
               start: 'top 85%',
