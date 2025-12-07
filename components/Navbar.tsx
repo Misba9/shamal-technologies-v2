@@ -5,34 +5,18 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { motion, AnimatePresence } from 'framer-motion'
 
-const services = [
-  'Aerial Survey',
-  'Construction Monitoring',
-  'Asset Inspection',
-  'Bathymetric & Underwater Survey',
-  'GIS & Remote Sensing',
+const industries = [
   'Environmental Monitoring',
-  'SCAN/CAD to BIM',
-  'Mining & Exploration',
-  'Security Surveillance',
-  'AI Application Development',
-  'Agriculture Monitoring',
+  'Construction',
+  'Asset Inspection',
+  'Mining',
   'Special Projects',
 ]
 
-const products = [
-  'Product 1',
-  'Product 2',
-  'Product 3',
-  'Product 4',
-]
-
 export default function Navbar() {
-  const [isServicesOpen, setIsServicesOpen] = useState(false)
-  const [isProductsOpen, setIsProductsOpen] = useState(false)
+  const [isIndustriesOpen, setIsIndustriesOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
-  const servicesRef = useRef<HTMLDivElement>(null)
-  const productsRef = useRef<HTMLDivElement>(null)
+  const industriesRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const handleScroll = () => {
@@ -45,11 +29,8 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (servicesRef.current && !servicesRef.current.contains(event.target as Node)) {
-        setIsServicesOpen(false)
-      }
-      if (productsRef.current && !productsRef.current.contains(event.target as Node)) {
-        setIsProductsOpen(false)
+      if (industriesRef.current && !industriesRef.current.contains(event.target as Node)) {
+        setIsIndustriesOpen(false)
       }
     }
 
@@ -92,67 +73,33 @@ export default function Navbar() {
               About
             </Link>
 
-            {/* Services Dropdown */}
-            <div ref={servicesRef} className="relative">
+            {/* Industries Dropdown */}
+            <div ref={industriesRef} className="relative">
               <button
-                onMouseEnter={() => setIsServicesOpen(true)}
-                onMouseLeave={() => setIsServicesOpen(false)}
+                onMouseEnter={() => setIsIndustriesOpen(true)}
+                onMouseLeave={() => setIsIndustriesOpen(false)}
                 className="text-white hover:text-blue-400 transition-colors duration-200 font-medium flex items-center gap-1"
               >
-                Services <span className="text-xs">▼</span>
+                Industries <span className="text-xs">▼</span>
               </button>
               <AnimatePresence>
-                {isServicesOpen && (
+                {isIndustriesOpen && (
                   <motion.div
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -10 }}
                     transition={{ duration: 0.2 }}
-                    onMouseEnter={() => setIsServicesOpen(true)}
-                    onMouseLeave={() => setIsServicesOpen(false)}
+                    onMouseEnter={() => setIsIndustriesOpen(true)}
+                    onMouseLeave={() => setIsIndustriesOpen(false)}
                     className="absolute top-full left-0 mt-2 w-64 bg-white rounded-lg shadow-xl py-2"
                   >
-                    {services.map((service, index) => (
+                    {industries.map((industry, index) => (
                       <Link
                         key={index}
-                        href={`/services/${service.toLowerCase().replace(/\s+/g, '-')}`}
+                        href={`/industries/${industry.toLowerCase().replace(/\s+/g, '-')}`}
                         className="block px-4 py-2 text-gray-800 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-150 text-sm"
                       >
-                        {service}
-                      </Link>
-                    ))}
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-
-            {/* Products Dropdown */}
-            <div ref={productsRef} className="relative">
-              <button
-                onMouseEnter={() => setIsProductsOpen(true)}
-                onMouseLeave={() => setIsProductsOpen(false)}
-                className="text-white hover:text-blue-400 transition-colors duration-200 font-medium flex items-center gap-1"
-              >
-                Products <span className="text-xs">▼</span>
-              </button>
-              <AnimatePresence>
-                {isProductsOpen && (
-                  <motion.div
-                    initial={{ opacity: 0, y: -10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.2 }}
-                    onMouseEnter={() => setIsProductsOpen(true)}
-                    onMouseLeave={() => setIsProductsOpen(false)}
-                    className="absolute top-full left-0 mt-2 w-48 bg-white rounded-lg shadow-xl py-2"
-                  >
-                    {products.map((product, index) => (
-                      <Link
-                        key={index}
-                        href={`/products/${product.toLowerCase().replace(/\s+/g, '-')}`}
-                        className="block px-4 py-2 text-gray-800 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-150 text-sm"
-                      >
-                        {product}
+                        {industry}
                       </Link>
                     ))}
                   </motion.div>
@@ -181,12 +128,12 @@ export default function Navbar() {
               ENG
             </button>
 
-            {/* Get a Quote Button */}
+            {/* Get Started Button */}
             <Link
               href="/quote"
               className="px-6 py-2.5 bg-blue-900 text-white rounded-lg font-semibold hover:bg-blue-800 transition-colors duration-200"
             >
-              Get a Quote
+              Get Started
             </Link>
 
             {/* Mobile Menu Button */}

@@ -12,44 +12,44 @@ if (typeof window !== 'undefined') {
 const services = [
   {
     id: 1,
-    title: 'Web Development',
-    description: 'Custom web applications built with modern technologies and best practices.',
-    icon: '🌐',
+    title: 'Aerial Data Capture',
+    description: 'High-precision drone surveys and data collection using industry-leading equipment and certified pilots.',
+    icon: '🚁',
     color: 'from-blue-500 to-cyan-500',
   },
   {
     id: 2,
-    title: 'Mobile Apps',
-    description: 'Native and cross-platform mobile applications for iOS and Android.',
-    icon: '📱',
+    title: 'Geospatial Analysis',
+    description: 'Advanced processing and analysis of geospatial data to deliver actionable insights for your projects.',
+    icon: '🗺️',
     color: 'from-purple-500 to-pink-500',
   },
   {
     id: 3,
-    title: 'Cloud Solutions',
-    description: 'Scalable cloud infrastructure and migration services.',
-    icon: '☁️',
+    title: '3D Modeling & BIM',
+    description: 'Transform captured data into detailed 3D models and Building Information Models for comprehensive project visualization.',
+    icon: '🏗️',
     color: 'from-green-500 to-emerald-500',
   },
   {
     id: 4,
-    title: 'UI/UX Design',
-    description: 'User-centered design that creates engaging and intuitive experiences.',
-    icon: '🎨',
+    title: 'GIS & Remote Sensing',
+    description: 'Comprehensive Geographic Information Systems and remote sensing solutions for spatial data management.',
+    icon: '🌍',
     color: 'from-orange-500 to-red-500',
   },
   {
     id: 5,
-    title: 'Data Analytics',
-    description: 'Transform data into actionable insights for better decision making.',
-    icon: '📊',
+    title: 'AI/ML Applications',
+    description: 'Cutting-edge artificial intelligence and machine learning applications for automated data analysis and insights.',
+    icon: '🤖',
     color: 'from-indigo-500 to-blue-500',
   },
   {
     id: 6,
-    title: 'Consulting',
-    description: 'Strategic technology consulting to help your business grow.',
-    icon: '💼',
+    title: 'Data Visualization',
+    description: 'Interactive dashboards and visualization platforms including our feature-rich ShamalOnline analytics platform.',
+    icon: '📊',
     color: 'from-teal-500 to-cyan-500',
   },
 ]
@@ -101,12 +101,12 @@ export default function Services() {
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
         >
+          <h3 className="text-sm sm:text-base font-semibold text-primary-500 uppercase tracking-wide mb-2">
+            OUR SERVICES
+          </h3>
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-4">
-            Our Services
+            From Data Capture to Advanced Analytics, We've Got You Covered
           </h2>
-          <p className="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto">
-            Comprehensive technology solutions tailored to your business needs
-          </p>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">

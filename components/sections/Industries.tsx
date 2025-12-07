@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { motion, useScroll, useTransform, MotionValue } from 'framer-motion'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import Image from 'next/image'
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger)
@@ -25,45 +26,38 @@ function ProgressText({ progress }: { progress: MotionValue<number> }) {
 const industries = [
   {
     id: 1,
-    title: 'Healthcare',
-    description: 'Digital health solutions that improve patient care and streamline operations.',
-    image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=800',
-    color: 'from-blue-500 to-cyan-500',
-  },
-  {
-    id: 2,
-    title: 'Finance',
-    description: 'Secure fintech solutions for banking, payments, and financial services.',
-    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800',
+    title: 'Environmental',
+    description: 'Empower smarter conservation with evidence-based insights by covering vast areas faster and capturing unparalleled detail.',
+    image: '/assets/images/services/environmental-monitoring.jpg',
     color: 'from-green-500 to-emerald-500',
   },
   {
+    id: 2,
+    title: 'Construction',
+    description: 'Gain control and visibility with precise surveys and immersive overviews to keep your construction projects on time and budget.',
+    image: '/assets/images/services/construction-monitoring.jpg',
+    color: 'from-blue-500 to-cyan-500',
+  },
+  {
     id: 3,
-    title: 'Retail',
-    description: 'E-commerce platforms and retail technology to enhance customer experience.',
-    image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800',
+    title: 'Inspection',
+    description: 'Conduct inspections without risking human safety, using drones to access hard-to-reach areas so you never miss critical insights.',
+    image: '/assets/images/services/asset-inspection.jpg',
     color: 'from-purple-500 to-pink-500',
   },
   {
     id: 4,
-    title: 'Education',
-    description: 'Learning management systems and educational technology platforms.',
-    image: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800',
+    title: 'Mining',
+    description: 'Maximise efficiency and ensure safety across vast and remote project areas with precise data you know you can trust.',
+    image: '/assets/images/services/mining-survey--and-exploration-using-drones-in-saudi-arabia.jpg',
     color: 'from-orange-500 to-red-500',
   },
   {
     id: 5,
-    title: 'Manufacturing',
-    description: 'Industry 4.0 solutions for smart manufacturing and automation.',
-    image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800',
+    title: 'Special Projects',
+    description: 'Meet and exceed environmental regulations with advanced, precise, and efficient drone-based data collection and analysis.',
+    image: '/assets/images/services/special-projects.jpg',
     color: 'from-indigo-500 to-blue-500',
-  },
-  {
-    id: 6,
-    title: 'Real Estate',
-    description: 'Property management and real estate technology solutions.',
-    image: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800',
-    color: 'from-teal-500 to-cyan-500',
   },
 ]
 
@@ -128,12 +122,12 @@ export default function Industries() {
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
         >
+          <h3 className="text-sm sm:text-base font-semibold text-primary-500 uppercase tracking-wide mb-2">
+            OUR INDUSTRIES
+          </h3>
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-4">
-            Industries We Serve
+            See How Better Data Leads to Better Decisions Across Industries
           </h2>
-          <p className="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto">
-            Tailored solutions for diverse industry verticals
-          </p>
         </motion.div>
       </div>
 
@@ -168,13 +162,17 @@ export default function Industries() {
             >
               {/* Background Image */}
               <div className="absolute inset-0">
-                <img
-                  src={industry.image}
-                  alt={industry.title}
-                  className="w-full h-full object-cover"
-                />
+                <div className="relative w-full h-full">
+                  <Image
+                    src={industry.image}
+                    alt={industry.title}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 1200px"
+                  />
+                </div>
                 <div
-                  className={`absolute inset-0 bg-gradient-to-br ${industry.color} opacity-80 group-hover:opacity-70 transition-opacity duration-300`}
+                  className={`absolute inset-0 bg-gradient-to-br ${industry.color} opacity-80 group-hover:opacity-70 transition-opacity duration-300 z-10`}
                 />
               </div>
 
@@ -197,8 +195,8 @@ export default function Industries() {
                   <p className="text-lg sm:text-xl text-white/90 max-w-2xl leading-relaxed mb-6">
                     {industry.description}
                   </p>
-                  <button className="px-6 py-3 bg-white text-gray-900 rounded-full font-semibold hover:bg-gray-100 transition-colors duration-300 transform hover:scale-105">
-                    Learn More →
+                  <button className="px-6 py-3 bg-white text-gray-900 rounded-full font-semibold hover:bg-gray-100 transition-colors duration-300 transform hover:scale-105 border-2 border-gray-900">
+                    Know More
                   </button>
                 </motion.div>
               </div>

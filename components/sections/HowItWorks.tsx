@@ -12,27 +12,27 @@ if (typeof window !== 'undefined') {
 const steps = [
   {
     id: 1,
-    title: 'Discovery',
-    description: 'We analyze your business needs and goals to understand your requirements.',
-    icon: '🔍',
+    title: 'Define Your Goals',
+    description: "Let's start by discussing the outcomes you're looking to achieve. Our experienced team will work closely with you to understand your challenges and translate them into actionable data needs. Together, we'll craft a customized plan to achieve your goals.",
+    icon: '🎯',
   },
   {
     id: 2,
-    title: 'Planning',
-    description: 'Our team creates a detailed roadmap and strategy for your project.',
-    icon: '📋',
+    title: 'Capture Precise Data',
+    description: 'We deploy industry-leading drones piloted by highly trained experts who prioritize safety and efficiency. But that\'s not all. We handle all necessary permits and airspace authorization, ensuring a smooth and compliant data collection process.',
+    icon: '📸',
   },
   {
     id: 3,
-    title: 'Development',
-    description: 'We build your solution using agile methodologies and best practices.',
-    icon: '⚙️',
+    title: 'Process & Analyze Data.',
+    description: 'Our in-house geomatics team transforms raw data into actionable insights. We create a range of immersive datasets tailored to your specific requirements. Want to go further? We offer analytical reports using cutting-edge industry software and AI/ML applications.',
+    icon: '📊',
   },
   {
     id: 4,
-    title: 'Launch',
-    description: 'We deploy your solution and provide ongoing support and maintenance.',
-    icon: '🚀',
+    title: 'Visualize & Share Data',
+    description: 'Collaboration is key. We share data with you concurrently with capture, ensuring you always have access to the latest information. Secure online access to your datasets is provided, along with the option of our feature-rich ShamalOnline visualization and analytics platform.',
+    icon: '📱',
   },
 ]
 
@@ -103,12 +103,12 @@ export default function HowItWorks() {
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
         >
+          <h3 className="text-sm sm:text-base font-semibold text-primary-500 uppercase tracking-wide mb-2">
+            HOW IT WORKS
+          </h3>
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-4">
-            How It Works
+            Your End-to-End Solution, From Concept to Completion
           </h2>
-          <p className="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto">
-            A simple, streamlined process to bring your vision to life
-          </p>
         </motion.div>
 
         <div className="relative max-w-5xl mx-auto">

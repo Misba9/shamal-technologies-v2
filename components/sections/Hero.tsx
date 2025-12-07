@@ -63,6 +63,8 @@ export default function Hero() {
         >
           <source src="/assets/videos/hero-section.mp4" type="video/mp4" />
         </video>
+        {/* Subtle overlay for text readability */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/40" />
       </div>
 
       {/* Content */}
@@ -73,23 +75,22 @@ export default function Hero() {
           transition={{ duration: 0.8, ease: 'easeOut' }}
         >
           <motion.h1
-            className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-white mb-6 leading-tight"
+            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            Transforming
+            360° Project Insights with Real-Time
             <br />
-            <span className="text-primary-400">Digital Experiences</span>
+            <span className="text-primary-400">Drone Data & Advanced Geospatial Analyses</span>
           </motion.h1>
           <motion.p
-            className="text-lg sm:text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto mb-8"
+            className="text-lg sm:text-xl md:text-2xl text-gray-200 max-w-3xl mx-auto mb-8 leading-relaxed"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
           >
-            We deliver innovative technology solutions that drive business growth
-            and create exceptional user experiences.
+            Make informed decisions faster with the latest project data and insights. So your projects stay on schedule and within budget.
           </motion.p>
           <motion.div
             className="flex flex-col sm:flex-row gap-4 justify-center items-center"
@@ -97,11 +98,8 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.6 }}
           >
-            <button className="px-8 py-4 bg-primary-600 text-white rounded-full font-semibold hover:bg-primary-700 transition-colors duration-300 transform hover:scale-105">
+            <button className="px-8 py-4 bg-primary-600 text-white rounded-full font-semibold hover:bg-primary-700 transition-colors duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
               Get Started
-            </button>
-            <button className="px-8 py-4 bg-transparent border-2 border-white text-white rounded-full font-semibold hover:bg-white hover:text-black transition-all duration-300">
-              Learn More
             </button>
           </motion.div>
         </motion.div>

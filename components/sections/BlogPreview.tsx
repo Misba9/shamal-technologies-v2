@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import Image from 'next/image'
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger)
@@ -12,27 +13,27 @@ if (typeof window !== 'undefined') {
 const blogPosts = [
   {
     id: 1,
-    title: 'The Future of Web Development',
-    excerpt: 'Exploring the latest trends and technologies shaping the future of web development.',
-    image: 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800',
-    date: 'March 15, 2024',
+    title: 'The Rise of Larger VTOL Fixed-Wing Drones: Shaping the Future of Surveying, Led by Shamal Technologies',
+    excerpt: 'Exploring how larger VTOL fixed-wing drones are revolutionizing surveying capabilities and precision.',
+    image: '/assets/images/blog/vtol-drones.jpg',
+    date: '9 Nov 2024',
     category: 'Technology',
   },
   {
     id: 2,
-    title: 'Best Practices for Mobile App Design',
-    excerpt: 'Learn how to create intuitive and engaging mobile experiences that users love.',
-    image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800',
-    date: 'March 10, 2024',
-    category: 'Design',
+    title: 'Elevating Construction: How Drones are Building the Future of Saudi Arabia from Above',
+    excerpt: 'Discover how drone technology is transforming construction monitoring and project management in Saudi Arabia.',
+    image: '/assets/images/blog/construction-drones.jpg',
+    date: '9 Nov 2024',
+    category: 'Construction',
   },
   {
     id: 3,
-    title: 'Cloud Migration Strategies',
-    excerpt: 'A comprehensive guide to migrating your infrastructure to the cloud successfully.',
-    image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800',
-    date: 'March 5, 2024',
-    category: 'Cloud',
+    title: "The Sky's the Limit: The Case for Drones in Environmental Monitoring",
+    excerpt: 'Learn how drones are enabling more effective and comprehensive environmental monitoring and conservation efforts.',
+    image: '/assets/images/blog/environmental-drones.jpg',
+    date: '9 Nov 2024',
+    category: 'Environmental',
   },
 ]
 
@@ -84,12 +85,12 @@ export default function BlogPreview() {
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
         >
+          <h3 className="text-sm sm:text-base font-semibold text-primary-500 uppercase tracking-wide mb-2">
+            Featured Articles
+          </h3>
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-4">
-            Latest Insights
+            Stay up to date with the Latest Innovations and Success Stories in Drone Technology
           </h2>
-          <p className="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto">
-            Stay updated with our latest articles and industry insights
-          </p>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -101,10 +102,12 @@ export default function BlogPreview() {
             >
               {/* Image */}
               <div className="relative h-64 overflow-hidden">
-                <img
+                <Image
                   src={post.image}
                   alt={post.title}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                  fill
+                  className="object-cover group-hover:scale-110 transition-transform duration-500"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                 <div className="absolute top-4 left-4">
@@ -116,7 +119,9 @@ export default function BlogPreview() {
 
               {/* Content */}
               <div className="p-6">
-                <div className="text-sm text-gray-500 mb-3">{post.date}</div>
+                <div className="text-sm text-gray-500 mb-3">
+                  Date: {post.date}
+                </div>
                 <h3 className="text-2xl font-bold text-gray-900 mb-3 group-hover:text-primary-600 transition-colors">
                   {post.title}
                 </h3>
@@ -153,7 +158,7 @@ export default function BlogPreview() {
           transition={{ duration: 0.8, delay: 0.5 }}
         >
           <button className="px-8 py-4 bg-primary-600 text-white rounded-full font-semibold hover:bg-primary-700 transition-colors duration-300 transform hover:scale-105">
-            View All Articles
+            Explore All Media
           </button>
         </motion.div>
       </div>

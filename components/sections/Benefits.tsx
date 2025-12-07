@@ -96,11 +96,14 @@ export default function Benefits() {
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
         >
+          <h3 className="text-sm sm:text-base font-semibold text-primary-500 uppercase tracking-wide mb-2">
+            BENEFITS
+          </h3>
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-4">
-            Why Choose Us
+            How Better Data and Insights Empower Your Team
           </h2>
           <p className="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto">
-            Benefits that set us apart from the competition
+            Because accurate, real-time insights enable...
           </p>
         </motion.div>
 
