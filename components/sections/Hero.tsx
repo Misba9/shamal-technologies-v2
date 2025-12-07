@@ -53,7 +53,6 @@ export default function Hero() {
     >
       {/* Background Video/Animation */}
       <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/80 z-10" />
         <video
           ref={videoRef}
           autoPlay
@@ -62,10 +61,8 @@ export default function Hero() {
           playsInline
           className="w-full h-full object-cover"
         >
-          <source src="/videos/hero-bg.mp4" type="video/mp4" />
+          <source src="/assets/videos/hero-section.mp4" type="video/mp4" />
         </video>
-        {/* Fallback gradient animation if video doesn't load */}
-        <div className="absolute inset-0 bg-gradient-to-br from-primary-900 via-primary-800 to-primary-900 animate-gradient-shift" />
       </div>
 
       {/* Content */}

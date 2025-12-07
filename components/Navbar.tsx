@@ -68,7 +68,7 @@ export default function Navbar() {
           {/* Logo */}
           <Link href="/" className="flex-shrink-0">
             <Image
-              src="/logo.svg"
+              src="/assets/logo-white.svg"
               alt="Shamal Technologies"
               width={180}
               height={60}
