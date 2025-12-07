@@ -1,0 +1,162 @@
+'use client'
+
+import { useEffect, useRef } from 'react'
+import { motion } from 'framer-motion'
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger)
+}
+
+const services = [
+  {
+    id: 1,
+    title: 'Web Development',
+    description: 'Custom web applications built with modern technologies and best practices.',
+    icon: '🌐',
+    color: 'from-blue-500 to-cyan-500',
+  },
+  {
+    id: 2,
+    title: 'Mobile Apps',
+    description: 'Native and cross-platform mobile applications for iOS and Android.',
+    icon: '📱',
+    color: 'from-purple-500 to-pink-500',
+  },
+  {
+    id: 3,
+    title: 'Cloud Solutions',
+    description: 'Scalable cloud infrastructure and migration services.',
+    icon: '☁️',
+    color: 'from-green-500 to-emerald-500',
+  },
+  {
+    id: 4,
+    title: 'UI/UX Design',
+    description: 'User-centered design that creates engaging and intuitive experiences.',
+    icon: '🎨',
+    color: 'from-orange-500 to-red-500',
+  },
+  {
+    id: 5,
+    title: 'Data Analytics',
+    description: 'Transform data into actionable insights for better decision making.',
+    icon: '📊',
+    color: 'from-indigo-500 to-blue-500',
+  },
+  {
+    id: 6,
+    title: 'Consulting',
+    description: 'Strategic technology consulting to help your business grow.',
+    icon: '💼',
+    color: 'from-teal-500 to-cyan-500',
+  },
+]
+
+export default function Services() {
+  const sectionRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      const cards = sectionRef.current?.querySelectorAll('.service-card')
+      
+      cards?.forEach((card) => {
+        gsap.fromTo(
+          card,
+          {
+            opacity: 0,
+            y: 100,
+            scale: 0.9,
+          },
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.8,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: card,
+              start: 'top 85%',
+              toggleActions: 'play none none reverse',
+            },
+          }
+        )
+      })
+    }, sectionRef)
+
+    return () => ctx.revert()
+  }, [])
+
+  return (
+    <section
+      ref={sectionRef}
+      className="py-20 sm:py-24 lg:py-32 bg-white"
+    >
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <motion.div
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+        >
+          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-4">
+            Our Services
+          </h2>
+          <p className="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto">
+            Comprehensive technology solutions tailored to your business needs
+          </p>
+        </motion.div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+          {services.map((service, index) => (
+            <motion.div
+              key={service.id}
+              className="service-card group relative bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden"
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: index * 0.1 }}
+              whileHover={{ y: -8 }}
+            >
+              {/* Gradient Background */}
+              <div
+                className={`absolute inset-0 bg-gradient-to-br ${service.color} opacity-0 group-hover:opacity-10 transition-opacity duration-300`}
+              />
+              
+              {/* Icon */}
+              <div className="text-5xl mb-4 relative z-10">{service.icon}</div>
+              
+              {/* Content */}
+              <h3 className="text-2xl font-bold text-gray-900 mb-3 relative z-10">
+                {service.title}
+              </h3>
+              <p className="text-gray-600 leading-relaxed relative z-10">
+                {service.description}
+              </p>
+
+              {/* Hover Effect Arrow */}
+              <div className="absolute bottom-8 right-8 opacity-0 group-hover:opacity-100 transition-opacity duration-300 relative z-10">
+                <svg
+                  className="w-6 h-6 text-primary-600"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M17 8l4 4m0 0l-4 4m4-4H3"
+                  />
+                </svg>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
