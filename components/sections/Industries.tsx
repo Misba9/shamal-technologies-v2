@@ -28,21 +28,21 @@ const industries = [
     id: 1,
     title: 'Environmental',
     description: 'Empower smarter conservation with evidence-based insights by covering vast areas faster and capturing unparalleled detail.',
-    image: '/assets/images/services/environmental-monitoring.jpg',
+    image: '/assets/images/services/environmental-monitoring-using-drone-in-saudi-arabia.jpg',
     color: 'from-green-500 to-emerald-500',
   },
   {
     id: 2,
     title: 'Construction',
     description: 'Gain control and visibility with precise surveys and immersive overviews to keep your construction projects on time and budget.',
-    image: '/assets/images/services/construction-monitoring.jpg',
+    image: '/assets/images/services/construction-monitoring-using-drone-in-saudi-arabia.jpg',
     color: 'from-blue-500 to-cyan-500',
   },
   {
     id: 3,
     title: 'Inspection',
     description: 'Conduct inspections without risking human safety, using drones to access hard-to-reach areas so you never miss critical insights.',
-    image: '/assets/images/services/asset-inspection.jpg',
+    image: '/assets/images/services/asset-inspection-survey-using-drone-in-saudi-arabia.jpg',
     color: 'from-purple-500 to-pink-500',
   },
   {
@@ -56,7 +56,7 @@ const industries = [
     id: 5,
     title: 'Special Projects',
     description: 'Meet and exceed environmental regulations with advanced, precise, and efficient drone-based data collection and analysis.',
-    image: '/assets/images/services/special-projects.jpg',
+    image: '/assets/images/services/do-a-special-project-using-drone-in-saudi-arabia.jpg',
     color: 'from-indigo-500 to-blue-500',
   },
 ]

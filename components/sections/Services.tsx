@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import Image from 'next/image'
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger)
@@ -14,42 +15,42 @@ const services = [
     id: 1,
     title: 'Aerial Data Capture',
     description: 'High-precision drone surveys and data collection using industry-leading equipment and certified pilots.',
-    icon: '🚁',
+    icon: '/assets/images/services-icons/Aerial-Survey.png',
     color: 'from-blue-500 to-cyan-500',
   },
   {
     id: 2,
     title: 'Geospatial Analysis',
     description: 'Advanced processing and analysis of geospatial data to deliver actionable insights for your projects.',
-    icon: '🗺️',
+    icon: '/assets/images/services-icons/GIS-remote-sensing.png',
     color: 'from-purple-500 to-pink-500',
   },
   {
     id: 3,
     title: '3D Modeling & BIM',
     description: 'Transform captured data into detailed 3D models and Building Information Models for comprehensive project visualization.',
-    icon: '🏗️',
+    icon: '/assets/images/services-icons/scan-cad.png',
     color: 'from-green-500 to-emerald-500',
   },
   {
     id: 4,
     title: 'GIS & Remote Sensing',
     description: 'Comprehensive Geographic Information Systems and remote sensing solutions for spatial data management.',
-    icon: '🌍',
+    icon: '/assets/images/services-icons/GIS-remote-sensing.png',
     color: 'from-orange-500 to-red-500',
   },
   {
     id: 5,
     title: 'AI/ML Applications',
     description: 'Cutting-edge artificial intelligence and machine learning applications for automated data analysis and insights.',
-    icon: '🤖',
+    icon: '/assets/images/services-icons/ai-application-development.png',
     color: 'from-indigo-500 to-blue-500',
   },
   {
     id: 6,
     title: 'Data Visualization',
     description: 'Interactive dashboards and visualization platforms including our feature-rich ShamalOnline analytics platform.',
-    icon: '📊',
+    icon: '/assets/images/services-icons/GIS-remote-sensing.png',
     color: 'from-teal-500 to-cyan-500',
   },
 ]
@@ -126,7 +127,15 @@ export default function Services() {
               />
               
               {/* Icon */}
-              <div className="text-5xl mb-4 relative z-10">{service.icon}</div>
+              <div className="w-16 h-16 mb-4 relative z-10 flex items-center justify-center">
+                <Image
+                  src={service.icon}
+                  alt={service.title}
+                  width={64}
+                  height={64}
+                  className="object-contain"
+                />
+              </div>
               
               {/* Content */}
               <h3 className="text-2xl font-bold text-gray-900 mb-3 relative z-10">

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import Image from 'next/image'
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger)
@@ -12,56 +13,56 @@ if (typeof window !== 'undefined') {
 const galleryItems = [
   {
     id: 1,
-    image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600',
-    title: 'Team Collaboration',
+    image: '/assets/images/gallery/gallery-1.jpg',
+    title: 'Aerial Survey Operations',
     height: 'h-64',
   },
   {
     id: 2,
-    image: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=600',
-    title: 'Modern Workspace',
+    image: '/assets/images/gallery/gallery-2.jpg',
+    title: 'Construction Site Monitoring',
     height: 'h-80',
   },
   {
     id: 3,
-    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=600',
-    title: 'Innovation Hub',
+    image: '/assets/images/gallery/gallery-3.jpg',
+    title: 'Environmental Monitoring',
     height: 'h-72',
   },
   {
     id: 4,
-    image: 'https://images.unsplash.com/photo-1553877522-43269d4ea984?w=600',
-    title: 'Creative Space',
+    image: '/assets/images/gallery/gallery-4.jpg',
+    title: 'Mining Survey Project',
     height: 'h-96',
   },
   {
     id: 5,
-    image: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?w=600',
-    title: 'Tech Solutions',
+    image: '/assets/images/gallery/gallery-5.jpg',
+    title: 'Infrastructure Inspection',
     height: 'h-64',
   },
   {
     id: 6,
-    image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600',
-    title: 'Project Launch',
+    image: '/assets/images/gallery/gallery-6.jpg',
+    title: 'Geospatial Data Collection',
     height: 'h-80',
   },
   {
     id: 7,
-    image: 'https://images.unsplash.com/photo-1556761175-4b46a572b786?w=600',
-    title: 'Client Meeting',
+    image: '/government-building-aerial-view.jpg',
+    title: 'Government Building Survey',
     height: 'h-72',
   },
   {
     id: 8,
-    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=600',
-    title: 'Development Team',
+    image: '/oil-refinery-industrial-aerial.jpg',
+    title: 'Industrial Facility Inspection',
     height: 'h-64',
   },
   {
     id: 9,
-    image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600',
-    title: 'Success Story',
+    image: '/university-campus-aerial.png',
+    title: 'Campus Aerial Mapping',
     height: 'h-80',
   },
 ]
@@ -134,10 +135,12 @@ export default function Gallery() {
               whileHover={{ scale: 1.02 }}
             >
               <div className={`relative ${item.height} overflow-hidden`}>
-                <img
+                <Image
                   src={item.image}
                   alt={item.title}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                  fill
+                  className="object-cover group-hover:scale-110 transition-transform duration-500"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 <div className="absolute bottom-0 left-0 right-0 p-6 transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
